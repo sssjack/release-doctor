@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#faf9f5">
+<title>ReleaseDoctor · Electron release preflight</title>
+<meta name="description" content="An offline-first workbench for checking Electron updater manifests against the actual release files before you publish.">
+<link rel="icon" href="./icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="./icons/apple-touch-icon.png"><link rel="manifest" href="./manifest.webmanifest"><link rel="stylesheet" href="./app.css">
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true">
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+<symbol id="out" viewBox="0 0 24 24"><path d="M5 19 18 6M7 6h11v11"/></symbol>
+<symbol id="folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M12 16v-5m-3 3 3-3 3 3"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="m8 5 10 7-10 7z"/></symbol>
+<symbol id="shield" viewBox="0 0 24 24"><path d="m12 3 8 3v6c0 5-5 8-8 10-3-2-8-5-8-10V6z"/><path d="m8 12 3 3 5-6"/></symbol>
+<symbol id="lab" viewBox="0 0 24 24"><path d="M9 3h6m-5 0v6l-6 10a1 1 0 0 0 1 2h14a1 1 0 0 0 1-2L14 9V3M7 15h10"/></symbol>
+<symbol id="package" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10M8 4l9 5"/></symbol>
+<symbol id="file" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM13 3v5h5M9 13h6m-6 4h6"/></symbol>
+<symbol id="tick" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+<symbol id="alert" viewBox="0 0 24 24"><path d="M12 3 2 21h20zM12 9v5m0 2v1"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol>
+</svg>
+<a class="skip" href="#check" data-t="skip">Skip to checker</a>
+<header><div class="wrap top"><a href="#home" class="brand" aria-label="ReleaseDoctor"><img width="32" height="32" src="./icon.svg" alt="">ReleaseDoctor</a>
+<nav aria-label="Main" data-aria="nav"><a href="#check" data-t="work">Workbench</a><a href="#guide" data-t="guide">Guide</a><a href="#usage" data-t="installNav">Install</a><a href="#compare" data-t="compare">Compare</a></nav>
+<div id="locale" role="group" aria-label="Language"><button lang="en" data-lang="en" aria-pressed="true">EN</button><button lang="zh-CN" data-lang="zh" aria-pressed="false">中文</button><button lang="ja" data-lang="ja" aria-pressed="false">日本語</button></div>
+</div></header>
+<main id="home">
+<section class="hero wrap">
+<div class="hero-copy"><p class="eyebrow"><i></i><span data-t="eyebrow">Electron release engineering</span></p>
+<h1><span data-t="hero1">Catch broken updates.</span><br><em data-t="hero2">Before they ship.</em></h1>
+<p class="lead" data-t="lead">Check your updater manifest against the files you actually built. Nothing leaves your device.</p>
+<div class="hero-actions"><a class="btn primary" href="#check"><span data-t="open">Open workbench</span><svg><use href="#arrow"/></svg></a>
+<button class="btn light" id="hero-demo"><svg><use href="#play"/></svg><span data-t="try">Try a demo</span></button></div></div>
+<figure class="diagram"><img src="./illustration.svg" width="520" height="338" alt="" fetchpriority="high"><figcaption><span><b>01</b> <span data-t="plate">Manifest inspection plate</span></span><span aria-hidden="true">RD—LAB</span></figcaption></figure>
+</section>
+<section class="station" id="check"><div class="wrap"><div class="section-kicker"><span>01</span><span data-t="station">Inspection station</span></div>
+<div class="titleline"><h2 data-t="work">Workbench</h2><span class="pill"><span class="status-dot"></span><span data-t="local">On-device</span></span></div>
+<p class="section-desc" data-t="workDesc">Select your release files together, then run the preflight.</p>
+<div class="workgrid">
+<form id="form" class="panel inputpanel"><div class="panelhead"><svg><use href="#folder"/></svg><h3 data-t="inputs">Release inputs</h3><span>01 / 02</span></div>
+<div class="input-inner"><label for="files" class="drop" id="drop"><span class="iconbox"><svg><use href="#folder"/></svg></span><strong data-t="choose">Choose files or drop them here</strong><span data-t="fileHint">Installers, archives and updater YAML</span><input id="files" type="file" multiple></label>
+<div id="file-status" class="subline"></div>
+<label class="field" for="version"><span data-t="version">Target version</span><input id="version" type="text" placeholder="1.2.0" autocomplete="off" spellcheck="false" required maxlength="250"></label>
+<label class="field" for="expected"><span><span data-t="expected">Expected file names</span> <small data-t="required">required</small></span><textarea id="expected" rows="2" required placeholder="Orbit-1.2.0-mac.zip&#10;latest-mac.yml" spellcheck="false"></textarea><small data-t="one">One exact name per line, including the updater YAML.</small></label>
+<div class="form-bottom"><button class="btn primary" id="run" type="submit"><svg><use href="#tick"/></svg><span data-t="run">Run preflight</span></button><button type="button" class="plain" id="reset" data-t="reset">Reset</button></div></div></form>
+<section class="panel outputpanel" aria-labelledby="report-title"><div class="panelhead"><svg><use href="#file"/></svg><h3 id="report-title" data-t="readout">Inspection report</h3><span>02 / 02</span></div>
+<div id="output" class="readout"></div>
+<div class="demobar"><span><svg><use href="#lab"/></svg><span data-t="samples">Test fixtures</span></span><div><button class="demo" data-demo="pass" data-t="passdemo">Passing sample</button><button class="demo" data-demo="fail" data-t="faildemo">Broken sample</button></div></div>
+</section></div>
+<div class="protection"><svg><use href="#shield"/></svg><p data-t="privacy">Checks run locally. Files are never uploaded or executed. For files over 256 MiB, use the streaming CLI.</p></div>
+<div id="live" class="sr" role="status" aria-live="polite"></div>
+</div></section>
+<section class="wrap manual" id="guide"><div class="section-kicker"><span>02</span><span data-t="manual">Field manual</span></div><h2 data-t="guideTitle">From build to evidence.</h2>
+<div class="manual-grid"><article><b>01 /</b><h3 data-t="guide1">Collect the build</h3><p data-t="guide1p">Select the installer or archive and its updater YAML together. Add the exact names your release promises.</p></article><article><b>02 /</b><h3 data-t="guide2">Inspect the contract</h3><p data-t="guide2p">Enter your target version. Compare byte counts and SHA-512 values with the actual files, not just their names.</p></article><article><b>03 /</b><h3 data-t="guide3">Keep the result</h3><p data-t="guide3p">Export a JSON report. Fix the build, reselect the corrected files, then run the same check again.</p></article></div>
+<details><summary data-t="install">Installation & offline use</summary><p data-t="installp">Open the site once online. Once offline mode is ready, the workbench can reopen without a connection. In iOS Safari, use Share → Add to Home Screen. In Windows Edge or Chrome, use the browser’s app installation menu when available.</p><p id="offline"></p></details>
+<details id="usage"><summary data-t="fullguide">Installation packages &amp; CLI commands</summary>
+<p data-t="edition">On x64 Windows, the portable EXE opens this workbench on localhost; keep its console open. For the terminal, obtain the CLI tarball and install it locally with Node.js 20 or newer and npm. From the directory containing the downloaded package:</p>
+<pre>npm install --global ./release-doctor-0.1.0.tgz</pre><p data-t="command">Set --dir to your staging directory. Supply each planned filename with its own --expect, including the updater YAML:</p>
+<pre>release-doctor check --dir ./stage --version 1.2.0 --expect Orbit-1.2.0-mac.zip --expect latest-mac.yml</pre>
+<p data-t="exitCodes">Exit codes: 0 passed, 1 failed checks, 2 usage or I/O error. Add --json for a machine-readable report. The CLI streams large installers instead of loading an entire file into memory.</p>
+</details><details><summary data-t="limits">What a pass does not prove</summary><p data-t="limitsp">A pass applies only to the supplied inputs and supported checks. It does not authenticate the publisher, inspect binaries, verify signatures or replace an actual updater test. Never include private keys in your release inputs.</p><p data-t="yaml">All selected .yml and .yaml files are treated as updater manifests. Only a strict, flat subset with a block files list is supported. Unsupported syntax, including unsupported signing metadata, is an error. Do not remove a signature to pass a check.</p></details>
+</section>
+<section class="contrast" id="compare"><div class="wrap"><div class="section-kicker"><span>03</span><span data-t="compare">Compare</span></div><h2 data-t="compareTitle">One part of the release stack.</h2>
+<div class="comparison"><article><div class="tag">01 / <span data-t="pre">Before upload</span></div><h3>ReleaseDoctor</h3><p data-t="our">Check a local build folder against the exact filenames and Electron updater metadata you intend to ship. Useful when nothing is public yet.</p></article><article><div class="tag">02 / <span data-t="post">Published assets</span></div><h3>ReleaseGuard</h3><p data-t="their">Inspect the GitHub release your users see. Useful for platform coverage, architecture labels and download guidance.</p><a href="https://github.com/marketplace/actions/releaseguard-release-asset-quality-gate" data-t="source">Project documentation ↗</a></article><article><div class="tag">03 / <span data-t="trust">Authenticity</span></div><h3>electron-builder</h3><p data-t="signed">The project’s v27 preview documentation describes signed manifests for verifying the publisher. That is a separate trust check, not a substitute for file-set validation.</p><a href="https://www.electron.build/docs/features/signed-update-manifests/" data-t="source">Project documentation ↗</a></article></div>
+<p class="pain"><span data-t="case">Why this matters: a macOS DMG can be present while the updater’s ZIP is missing.</span> <a href="https://github.com/amd/gaia/issues/1393">amd/gaia #1393 ↗</a></p></div></section>
+</main><footer class="wrap"><a href="#home" class="brand"><img width="25" height="25" src="./icon.svg" alt="">ReleaseDoctor</a><a data-doc class="doc" href="#usage" data-t="fullguide">Installation packages &amp; CLI commands</a><a class="doc" href="https://github.com/sssjack/release-doctor">GitHub ↗</a><a class="doc" href="https://github.com/sssjack/release-doctor/releases">Releases ↗</a></footer>
+<noscript>ReleaseDoctor needs JavaScript to inspect files. JavaScript 是检查文件的必要条件。ファイルの検査には JavaScript が必要です。</noscript>
+<script type="module" src="./app.mjs"></script></body></html>

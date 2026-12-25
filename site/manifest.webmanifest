@@ -1,0 +1,5 @@
+{
+  "id":"./","name":"ReleaseDoctor","short_name":"ReleaseDoctor","description":"Local preflight for Electron release files",
+  "start_url":"./","scope":"./","display":"standalone","lang":"en","theme_color":"#faf9f5","background_color":"#faf9f5",
+  "icons":[{"src":"./icons/icon-192.png","sizes":"192x192","type":"image/png","purpose":"any"},{"src":"./icons/icon-512.png","sizes":"512x512","type":"image/png","purpose":"any"},{"src":"./icons/maskable.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]
+}

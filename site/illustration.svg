@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 338" fill="none">
+<defs>
+ <pattern id="g" width="23" height="23" patternUnits="userSpaceOnUse"><path d="M23 0H0v23" stroke="#b8c3b8" stroke-width=".65"/></pattern>
+ <pattern id="dots" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".7" fill="#973e2e" opacity=".6"/></pattern>
+ <pattern id="stripes" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(40)"><path d="M1 0v6" stroke="#4c5b55" stroke-width="2"/></pattern>
+ <clipPath id="left"><path d="m178 110 83 47v92l-83-47z"/></clipPath>
+</defs>
+<rect width="520" height="338" rx="15" fill="#e5eade"/>
+<rect width="520" height="338" rx="15" fill="url(#g)"/>
+<g fill="#526359" font-family="monospace" font-size="10" letter-spacing="1.1"><text x="22" y="28">FIG. 01 / RD</text><text x="441" y="28">A–03</text></g>
+<g stroke="#909d8f" stroke-width="1" fill="none" stroke-linecap="round"><path d="M21 57v9m-4-5h9m464 235v10m-5-5h10M26 297v10m-5-5h10m460-240v10m-5-5h10"/><path d="m56 215 156 90 246-142M95 236l246-142m-179 181 246-142" stroke-dasharray="3 5"/></g>
+<!-- Inspection platform -->
+<g stroke="#27362f" stroke-linejoin="round" stroke-width="2">
+<path d="m95 219 159 89 180-105v-18l-159-75L95 200z" fill="#5a6b62"/>
+<path d="m95 200 159 91 180-106-159-90z" fill="#acb9a7"/>
+<path d="m112 200 142 81 161-96-140-79z" fill="#d9e2d1"/>
+<path d="m254 291 180-106v18L254 308z" fill="#7f9084"/>
+</g>
+<path d="m259 296 167-98" stroke="#27362f" stroke-dasharray="2 6" stroke-width="2"/>
+<!-- Width guides and rear scan posts -->
+<g stroke="#34483c" stroke-width="1.2"><path d="M139 199V89m224 95V62" stroke-dasharray="3 5"/><path d="m133 89 12-7m211-21 12-7M89 184l73-43" opacity=".7"/></g>
+<path d="m112 202 141 80 53-31-141-79z" fill="#637365" opacity=".29"/>
+<!-- A carton in axonometric projection, with tape and inspection label -->
+<g stroke="#2c332e" stroke-width="2.5" stroke-linejoin="round">
+<path d="m178 110 80-46 85 48-82 45z" fill="#ffc299"/>
+<path d="m178 110 83 47v92l-83-47z" fill="#fa8758"/>
+<path d="m261 157 82-45v91l-82 46z" fill="#ed6b40"/>
+<path d="m207 93 21-12 85 47-22 12z" fill="#f59c76" stroke-width="1.5"/>
+<path d="m291 140 22-12v26l-5-1-4 6-5-1-8 7z" fill="#f4996e" stroke-width="1.5"/>
+</g>
+<g clip-path="url(#left)"><path d="m178 110 83 47v92l-83-47z" fill="url(#dots)" opacity=".65"/><path d="m184 121 70 40m-68 37 67 38" stroke="#d76342" stroke-width="1"/></g>
+<g transform="matrix(.88 .50 0 .94 191 151)" stroke="#313c32"><rect width="51" height="34" rx="2" fill="#fbf5e8" stroke-width="1.4"/><path d="M6 6h16m-16 5h11m-11 6h26m3-6h11" stroke-width="1.3"/><path d="M7 21v8m3-8v8m4-8v8m3-8v8m2-8v8m4-8v8m4-8v8m3-8v8m4-8v8m2-8v8m4-8v8m2-8v8" stroke-width="1.7"/></g>
+<path d="m272 223 12-7m4-2 12-7" stroke="#613d32" stroke-width="2"/>
+<!-- Sensor plane and sight lines -->
+<path d="m145 151 116 64 112-65-116-63z" fill="#f8ff83" fill-opacity=".26" stroke="#596339" stroke-width="1.5" stroke-dasharray="4 4"/>
+<path d="m145 151 116 64 112-65" fill="none" stroke="#eff792" stroke-width="3.8"/>
+<g fill="#26372c"><circle cx="144" cy="151" r="3"/><circle cx="374" cy="150" r="3"/></g>
+<path d="M374 150h23l12-13h37" stroke="#536954" stroke-width="1.2"/><path d="M144 151h-22l-12-14H76" stroke="#536954" stroke-width="1.2"/>
+<g font-family="monospace" font-size="9" letter-spacing="1" fill="#405246"><text x="410" y="132">SHA512</text><text x="71" y="132">YML</text></g>
+<g fill="#506356" font-family="monospace" font-size="9" letter-spacing="1.2"><text x="22" y="324">RD / PREFLIGHT</text><text x="405" y="324">ISO · 01</text></g>
+</svg>

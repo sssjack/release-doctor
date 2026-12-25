@@ -1,0 +1,109 @@
+name: Publish checked release
+# For manual dispatch, select an existing vX.Y.Z tag in the "Use workflow from" menu.
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  tests:
+    if: github.ref_type == 'tag'
+    uses: ./.github/workflows/ci.yml
+  build:
+    needs: tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 24
+      - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5
+        with:
+          go-version: '1.27.5'
+          cache: false
+      - name: Require tag to match source version
+        shell: bash
+        run: |
+          version=$(node -p "require('./package.json').version")
+          test "$GITHUB_REF_NAME" = "v$version"
+      - run: npm run dist
+      - name: Check build bytes
+        working-directory: dist
+        run: sha256sum --strict --check SHA256SUMS.txt
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: checked-release
+          path: dist/*
+          retention-days: 5
+          if-no-files-found: error
+  verify:
+    needs: build
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {os: ubuntu-latest, target: linux-x64}
+          - {os: windows-latest, target: windows-x64.exe}
+          - {os: macos-15, target: macos-arm64}
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 24
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: checked-release
+          path: dist
+      - run: npm run build:site
+      - name: Test the exact downloadable npm and desktop packages
+        shell: bash
+        env:
+          TARGET: ${{ matrix.target }}
+        run: |
+          set -euo pipefail
+          version="${GITHUB_REF_NAME#v}"
+          npm run smoke:install -- "dist/release-doctor-${version}.tgz"
+          exe="dist/ReleaseDoctor-${version}-${TARGET}"
+          chmod +x "$exe"
+          node packaging/smoke-launcher.mjs "$exe"
+  publish:
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: checked-release
+          path: dist
+      - name: Publish checked bytes (never overwrite existing releases)
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd dist
+          sha256sum --strict --check SHA256SUMS.txt
+          # A lookup failure must stop the job, not be mistaken for an absent release.
+          existing=$(gh api --paginate "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq '.[].tag_name')
+          if grep --fixed-strings --line-regexp --quiet -- "$GITHUB_REF_NAME" <<< "$existing"; then
+            echo 'A release already exists for this tag. Refusing to modify it.'
+            exit 1
+          fi
+          # Atomically POST a new draft release. Never use an upload command against a pre-existing tag.
+          # --verify-tag also prevents creation of a missing/mistyped tag.
+          gh release create "$GITHUB_REF_NAME" -R "$GITHUB_REPOSITORY" --verify-tag --draft --title "ReleaseDoctor $GITHUB_REF_NAME" --generate-notes ./*
+          mkdir "$RUNNER_TEMP/rd-confirm"
+          gh release download "$GITHUB_REF_NAME" -R "$GITHUB_REPOSITORY" --dir "$RUNNER_TEMP/rd-confirm"
+          # Compare everything with the tested bundle, not a checksum re-generated from the download.
+          for name in *; do cmp "$name" "$RUNNER_TEMP/rd-confirm/$name"; done
+          gh release edit "$GITHUB_REF_NAME" -R "$GITHUB_REPOSITORY" --draft=false

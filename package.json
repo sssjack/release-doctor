@@ -1,0 +1,17 @@
+{
+  "name": "@sssjack/release-doctor",
+  "version": "0.1.0",
+  "description": "Offline release gates for Electron updater manifests and artifact inventories.",
+  "license": "MIT",
+  "type": "module",
+  "private": true,
+  "engines": { "node": ">=20" },
+  "bin": { "release-doctor": "./cli/index.mjs" },
+  "files": ["cli/", "core/", "docs/", "README.md", "README.zh.md", "README.ja.md", "LICENSE"],
+  "scripts": {
+    "test": "node --test",
+    "build:site": "node packaging/build.mjs site",
+    "dist": "node packaging/build.mjs all",
+    "smoke:install": "node packaging/smoke.mjs"
+  }
+}

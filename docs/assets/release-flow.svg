@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="410" viewBox="0 0 1200 410" role="img" aria-labelledby="title desc" xml:lang="en">
+<title id="title">ReleaseDoctor preflight</title><desc id="desc">A flat staging folder and a release plan go through two checks. A mismatch stops upload.</desc>
+<rect width="1200" height="410" rx="20" fill="#f4f6ef"/>
+<path d="M34 82H1166" stroke="#becbc4"/>
+<g font-family="system-ui, -apple-system, 'Segoe UI', 'Noto Sans CJK SC', 'Noto Sans CJK JP', sans-serif">
+<text x="34" y="37" fill="#17664d" font-size="13" font-weight="700">RELEASEDOCTOR   /   FIELD GUIDE   01</text><text x="34" y="68" fill="#122b26" font-size="24" font-weight="700">Where the preflight belongs</text>
+<text x="928" y="59" fill="#477064" font-size="15" font-weight="700">BEFORE UPLOAD</text>
+<rect x="34" y="105" width="324" height="226" rx="12" fill="#ffffff" stroke="#bdcfc7"/>
+<rect x="411" y="105" width="362" height="226" rx="12" fill="#113c32"/>
+<rect x="826" y="105" width="340" height="226" rx="12" fill="#ffffff" stroke="#bdcfc7"/>
+<g fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke="#28765c"><path d="M367 215h35m-8-8 8 8-8 8M781 215h35m-8-8 8 8-8 8"/>
+<path d="M59 140h13l5 5h21v21H59z"/><path d="M844 143h34m-34 10h24m-24 10h29"/></g>
+<g fill="none" stroke="#9fdeb6" stroke-width="2.5" stroke-linejoin="round"><path d="M435 152h8l5-11 7 24 7-17 4 4h15"/></g>
+<text x="58" y="207" fill="#182f2a" font-size="22" font-weight="700">01  Stage</text>
+<text x="58" y="243" fill="#1c3031" font-size="17" font-weight="450">Copy the finished packages.</text><text x="58" y="272" fill="#1c3031" font-size="17" font-weight="450">List every filename you plan to ship.</text>
+<text x="435" y="207" fill="#f4fff5" font-size="22" font-weight="700">02  Check locally</text>
+<text x="435" y="243" fill="#d2f0dd" font-size="17" font-weight="450">Compare names with the release plan.</text><text x="435" y="272" fill="#d2f0dd" font-size="17" font-weight="450">Compare file bytes with updater YAML.</text>
+<text x="848" y="207" fill="#182f2a" font-size="22" font-weight="700">03  Decide</text>
+<circle cx="861" cy="240" r="10" fill="#dbf2df"/><path d="m856 240 3.5 3.5 6-7" fill="none" stroke="#277344" stroke-width="2.2" stroke-linejoin="round"/>
+<circle cx="861" cy="273" r="10" fill="#f9e7ca"/><path d="m857 269 8 8m0-8-8 8" fill="none" stroke="#905b10" stroke-width="2.1"/>
+<text x="881" y="246" fill="#1c3031" font-size="17" font-weight="450">Pass: continue to upload.</text><text x="881" y="279" fill="#1c3031" font-size="17" font-weight="450">Fail: fix staging and check again.</text>
+<rect x="34" y="350" width="1132" height="41" rx="7" fill="#e6eee3"/><text x="51" y="377" fill="#315248" font-size="17" font-weight="450">Example: a rebuilt ZIP can keep its name and size. Its old manifest digest will no longer match.</text>
+</g></svg>
