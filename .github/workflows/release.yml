@@ -1,17 +1,22 @@
 name: Publish checked release
-# For manual dispatch, select an existing vX.Y.Z tag in the "Use workflow from" menu.
+# Manual dispatch on main requires an explicit version and creates its tag only after all checks.
 on:
   push:
     tags: ['v*']
   workflow_dispatch:
+    inputs:
+      version:
+        description: 'Package version without v (required on main)'
+        required: false
+        type: string
 permissions:
   contents: read
 concurrency:
-  group: release-${{ github.ref }}
+  group: release-doctor-publication
   cancel-in-progress: false
 jobs:
   tests:
-    if: github.ref_type == 'tag'
+    if: github.ref_type == 'tag' || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main')
     uses: ./.github/workflows/ci.yml
   build:
     needs: tests
@@ -27,11 +32,19 @@ jobs:
         with:
           go-version: '1.27.5'
           cache: false
-      - name: Require tag to match source version
+      - name: Require requested version to match source version
         shell: bash
+        env:
+          REQUESTED_VERSION: ${{ inputs.version }}
         run: |
           version=$(node -p "require('./package.json').version")
-          test "$GITHUB_REF_NAME" = "v$version"
+          if [[ "$GITHUB_REF_TYPE" == tag ]]; then
+            test "$GITHUB_REF_NAME" = "v$version"
+          else
+            test "$GITHUB_EVENT_NAME" = workflow_dispatch
+            test "$GITHUB_REF" = refs/heads/main
+            test "$REQUESTED_VERSION" = "$version"
+          fi
       - run: npm run dist
       - name: Check build bytes
         working-directory: dist
@@ -70,7 +83,7 @@ jobs:
           TARGET: ${{ matrix.target }}
         run: |
           set -euo pipefail
-          version="${GITHUB_REF_NAME#v}"
+          version=$(node -p "require('./package.json').version")
           npm run smoke:install -- "dist/release-doctor-${version}.tgz"
           exe="dist/ReleaseDoctor-${version}-${TARGET}"
           chmod +x "$exe"
@@ -89,21 +102,36 @@ jobs:
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
+          REQUESTED_VERSION: ${{ inputs.version }}
         run: |
           set -euo pipefail
           cd dist
+          if [[ "$GITHUB_REF_TYPE" == tag ]]; then
+            tag="$GITHUB_REF_NAME"
+          else
+            test "$GITHUB_EVENT_NAME" = workflow_dispatch
+            test "$GITHUB_REF" = refs/heads/main
+            [[ "$REQUESTED_VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+            tag="v$REQUESTED_VERSION"
+          fi
           sha256sum --strict --check SHA256SUMS.txt
           # A lookup failure must stop the job, not be mistaken for an absent release.
           existing=$(gh api --paginate "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq '.[].tag_name')
-          if grep --fixed-strings --line-regexp --quiet -- "$GITHUB_REF_NAME" <<< "$existing"; then
+          if grep --fixed-strings --line-regexp --quiet -- "$tag" <<< "$existing"; then
             echo 'A release already exists for this tag. Refusing to modify it.'
             exit 1
           fi
+          if [[ "$GITHUB_REF_TYPE" != tag ]]; then
+            # Require the tested source still to be main and refuse an existing tag.
+            head=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq '.object.sha')
+            test "$head" = "$GITHUB_SHA"
+            gh api --method POST "repos/$GITHUB_REPOSITORY/git/refs" -f "ref=refs/tags/$tag" -f "sha=$GITHUB_SHA" >/dev/null
+          fi
           # Atomically POST a new draft release. Never use an upload command against a pre-existing tag.
           # --verify-tag also prevents creation of a missing/mistyped tag.
-          gh release create "$GITHUB_REF_NAME" -R "$GITHUB_REPOSITORY" --verify-tag --draft --title "ReleaseDoctor $GITHUB_REF_NAME" --generate-notes ./*
+          gh release create "$tag" -R "$GITHUB_REPOSITORY" --verify-tag --draft --title "ReleaseDoctor $tag" --generate-notes ./*
           mkdir "$RUNNER_TEMP/rd-confirm"
-          gh release download "$GITHUB_REF_NAME" -R "$GITHUB_REPOSITORY" --dir "$RUNNER_TEMP/rd-confirm"
+          gh release download "$tag" -R "$GITHUB_REPOSITORY" --dir "$RUNNER_TEMP/rd-confirm"
           # Compare everything with the tested bundle, not a checksum re-generated from the download.
           for name in *; do cmp "$name" "$RUNNER_TEMP/rd-confirm/$name"; done
-          gh release edit "$GITHUB_REF_NAME" -R "$GITHUB_REPOSITORY" --draft=false
+          gh release edit "$tag" -R "$GITHUB_REPOSITORY" --draft=false
