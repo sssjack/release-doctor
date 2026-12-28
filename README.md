@@ -8,7 +8,9 @@ English · [简体中文](README.zh.md) · [日本語](README.ja.md)
 
 A release folder can look right even when the updater cannot use it. A ZIP rebuilt after `latest-mac.yml` was generated can keep its name **and size** while its checksum changes. ReleaseDoctor compares the plan, the updater feed, and the actual staged bytes. Use the browser for a visual check or the CLI to stop a publish job.
 
-![The ReleaseDoctor workbench showing a failing sample with actionable findings](docs/assets/site-workbench.png)
+![The ReleaseDoctor workbench showing a failing sample with actionable findings](https://sssjack.github.io/release-doctor/readme-images/site-workbench.png)
+
+[Open the original image on the website](https://sssjack.github.io/release-doctor/readme-images/site-workbench.png)
 
 [Desktop overview](docs/assets/site-desktop.png) · [Mobile view](docs/assets/site-mobile.png) · [Try the CLI example](#reproduce-a-failure)
 
@@ -61,7 +63,9 @@ For automation, add `--json` for machine-readable stdout or `--report ./release-
 
 ## What the check covers
 
-![A staged folder and a release plan are checked locally before the decision to upload](docs/assets/release-flow.svg)
+![A staged folder and a release plan are checked locally before the decision to upload](https://sssjack.github.io/release-doctor/readme-images/release-flow.svg)
+
+[Open the original image on the website](https://sssjack.github.io/release-doctor/readme-images/release-flow.svg)
 
 | Check | What can go wrong |
 | --- | --- |

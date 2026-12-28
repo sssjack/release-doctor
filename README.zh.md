@@ -8,7 +8,9 @@
 
 打包后重新生成了 ZIP，文件名和大小都没变，`latest-mac.yml` 里记录的校验值却已经过期。ReleaseDoctor 会在上传前核对三样东西：计划发布哪些文件、更新清单写了什么、目录里实际是什么。偶尔发版，用浏览器工作台；经常发版，把命令行检查接在上传步骤之前。
 
-![工作台实拍：故障样例的检查结果及问题位置](docs/assets/site-workbench.zh.png)
+![工作台实拍：故障样例的检查结果及问题位置](https://sssjack.github.io/release-doctor/readme-images/site-workbench.zh.png)
+
+[在官网打开原图](https://sssjack.github.io/release-doctor/readme-images/site-workbench.zh.png)
 
 [桌面首页](docs/assets/site-desktop.png) · [手机界面](docs/assets/site-mobile.png) · [动手复现一次错误](#动手复现一次错误)
 
@@ -61,7 +63,9 @@ release-doctor check --dir ./demo-stale --version 1.2.3 --expect latest-mac.yml 
 
 ## 能查什么？
 
-![将发布计划、实际文件和更新清单在上传之前进行比对的流程](docs/assets/release-flow.zh.svg)
+![将发布计划、实际文件和更新清单在上传之前进行比对的流程](https://sssjack.github.io/release-doctor/readme-images/release-flow.zh.svg)
+
+[在官网打开原图](https://sssjack.github.io/release-doctor/readme-images/release-flow.zh.svg)
 
 | 检查项 | 典型问题 |
 | --- | --- |

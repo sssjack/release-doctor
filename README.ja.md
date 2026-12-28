@@ -8,7 +8,9 @@
 
 `latest-mac.yml` を生成した後に ZIP を作り直すと、ファイル名もサイズも同じなのに、マニフェストのハッシュ値だけが古いまま残ることがあります。ReleaseDoctor は、配布予定の一覧、更新マニフェスト、手元のファイルの中身を照合します。手元で確かめるならブラウザ版、公開ジョブを自動で止めたいなら CLI を使います。
 
-![ワークベンチの実画面：不整合のあるサンプルを検査した結果](docs/assets/site-workbench.ja.png)
+![ワークベンチの実画面：不整合のあるサンプルを検査した結果](https://sssjack.github.io/release-doctor/readme-images/site-workbench.ja.png)
+
+[公式サイトで元画像を開く](https://sssjack.github.io/release-doctor/readme-images/site-workbench.ja.png)
 
 [デスクトップ画面](docs/assets/site-desktop.png) · [モバイル画面](docs/assets/site-mobile.png) · [CLI で不一致を再現する](#cli-で不一致を再現する)
 
@@ -61,7 +63,9 @@ release-doctor check --dir ./demo-stale --version 1.2.3 --expect latest-mac.yml 
 
 ## 検査項目
 
-![予定の一覧、実際のファイル、更新マニフェストをアップロード前に照合する流れ](docs/assets/release-flow.ja.svg)
+![予定の一覧、実際のファイル、更新マニフェストをアップロード前に照合する流れ](https://sssjack.github.io/release-doctor/readme-images/release-flow.ja.svg)
+
+[公式サイトで元画像を開く](https://sssjack.github.io/release-doctor/readme-images/release-flow.ja.svg)
 
 | 検査項目 | 見つかる問題 |
 | --- | --- |
